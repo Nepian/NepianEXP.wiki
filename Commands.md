@@ -1,43 +1,117 @@
-コマンドの使用許可は Permission で再設定可能ですが、  
-**デフォルトで下記のコマンドが使用可能になります**。  
-また、**/exp** コマンドは **/nexp** で代替できます。  
+`※ /exp は全て /nexp で代替可能`  
 
-* [プレイヤーが使用できるコマンド](#player)
-* [オペレーターが使用できるコマンド](#ops)
+***
 
-## <a name="player">プレイヤーが使用できるコマンド
-* **/exp < buy / sell > < exp >**  
-経験値を売買します  
-【例】 /exp buy 300  
+■ プレイヤーがデフォルトで使用可能なコマンド  
+* [/exp buy { < exp > or < level >L }](#exp.buy)
+* [/exp sell { < exp > or < level >L }](#exp.sell)
+* [/exp info](#exp.info)
+* [/exp](#exp)
 
-* **/exp < buy / sell > < level >L**  
-レベル分の経験値を売買できます  
-【例】 /exp buy 5L  
-プレイヤーのレベルが **15** で **/exp buy 5L** と入力した場合、  
-15 から 20 になるまでに必要な経験値量が購入されます  
+■ 管理者がデフォルトで使用可能なゲーム内コマンド
+* [/exp add { < exp > or <level>L }](#exp.add)
+* [/exp reset](#exp.reset)
+* [/exp reload](#exp.reload)
+* [/exp config](#exp.config)
+* [/exp config reload](#exp.config.reload)
 
-* **/exp info**  
-現在の経験値、経験値レベル、次のレベルまでに必要な経験値を表示します  
+***
 
-* **/exp**  
-プラグインのバージョンを確認できます  
+### <a name="exp.buy">/exp buy { < exp > or < level >L }
+経験値またはレベル分の経験値を購入するコマンド  
+  
+【例】 /exp buy 300　⇒　経験値 300 を購入します  
+【例】 /exp buy 10L　⇒　10 レベル分の経験値を購入します  
+  
+プレイヤーの現在のレベルが **25** のとき、**10L** 分の経験値を購入する場合は  
+**25** レベルに **10** レベルを足した **35** レベルになるために必要な経験値を購入することになります。  
+  
+`Permission : nepian.exp.buy`  
+`Default : true`  
+`Parent : nepian.exp.public`  
+
+***
+
+### <a name="exp.sell">/exp sell { < exp > or < level >L }
+経験値またはレベル分の経験値を売却するコマンド  
+  
+【例】 /exp sell 200　⇒　経験値を 200 売却します  
+【例】 /exp sell 10L　⇒　10 レベル分の経験値を売却します  
+  
+プレイヤーの現在のレベルが **25** のとき、**10L** 分の経験値を売却する場合は  
+**25** レベルから **10** レベルを引いた **15** レベルまでの経験値を売却することになります。  
+  
+`Permission : nepian.exp.sell`  
+`Default : true`  
+`Parent : nepian.exp.public`  
+
+***
+
+### <a name="exp.info">/exp info
+現在の経験値、レベル、次のレベルまでに必要な経験値を表示するコマンド  
+  
+`Permission : nepian.exp.info`  
+`Default : true`  
+`Parent : nepian.exp.public`  
+
+***
+
+### <a name="exp">/exp
+プラグインのバージョンを確認するコマンド  
+exp 以降のコマンドが間違っている場合もこのコマンドが実行されます  
+  
+`Permission : nepian.exp`  
+`Default : true`  
+`Parent : nepian.exp.public`  
+
+***
+
+### <a name="exp.add">/exp add { < exp > or < level >L }
+経験値またはレベル分の経験値を追加するコマンド  
+  
+【例】 /exp add 200　⇒　経験値を 200 追加します  
+【例】 /exp add 10L　⇒　10 レベル分の経験値を追加します  
+  
+プレイヤーの現在のレベルが **25** のとき、**10L** 分の経験値を追加する場合は  
+**25** レベルに **10** レベルを足した **35** レベルまでに必要な経験値を追加することになります。  
+  
+`Permission : nepian.exp.add`  
+`Default : op`  
+`Parent : nepian.exp.op`  
+
+***
+
+### <a name="exp.reset">/exp reset
+経験値をリセットするコマンド  
+  
+`Permission : nepian.exp.reset`  
+`Default : op`  
+`Parent : nepian.exp.op`  
 
 
-## <a name="ops">オペレーターが使用できるコマンド
-* **/exp add < exp >**  
-経験値を追加します  
+***
 
-* **/exp add < level >L**  
-レベル分の経験値を追加します　
+### <a name="exp.reload">/exp reload
+プラグインをリロードするコマンドするコマンド  
+  
+`Permission : nepian.exp.reload`  
+`Default : op`  
+`Parent : nepian.exp.op`  
 
-* **/exp reset**  
-経験値をリセットします  
+***
 
-* **/exp reload**  
-プラグインをリロードします  
+### <a name="exp.config">/exp config
+プラグインのコンフィグデータを一覧表示するコマンド  
+  
+`Permission : nepian.exp.config`  
+`Default : op`  
+`Parent : nepian.exp.config.*`  
 
-* **/exp config**  
-プラグインのコンフィグのデータを表示します  
+***
 
-* **/exp config reload**  
-プラグインのコンフィグをリロードします  
+### <a name="exp.config.reload">/exp config reload
+プラグインのコンフィグファイルをリロードするコマンド  
+  
+`Permission : nepian.exp.config.reload`  
+`Default : op`  
+`Parent : nepian.exp.config.*`  
