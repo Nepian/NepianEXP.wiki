@@ -84,7 +84,7 @@ exp 以降のコマンドが間違っている場合もこのコマンドが実�
 
 ***
 
-### <a name="exp.add">/exp add { < exp > or < level >L } [player]...
+### <a name="exp.add.player">/exp add { < exp > or < level >L } [player]...
 指定したプレイヤーに経験値を追加するコマンド  
 プレイヤーは複数選択可能です。  
   
