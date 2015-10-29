@@ -9,8 +9,11 @@
 * [/exp](#exp)
 
 ■ 管理者がデフォルトで使用可能なゲーム内コマンド
-* [/exp add { < exp > or <level>L }](#exp.add)
+* [/exp info [player]...](#exp.info.player)
+* [/exp add { < exp > or < level >L }](#exp.add)
+* [/exp add { < exp > or < level >L }  [player]...](#exp.add.player)
 * [/exp reset](#exp.reset)
+* [/exp reset [player]...](#exp.reset.player)
 * [/exp reload](#exp.reload)
 * [/exp config](#exp.config)
 * [/exp config reload](#exp.config.reload)
@@ -81,13 +84,25 @@ exp 以降のコマンドが間違っている場合もこのコマンドが実�
 
 ***
 
+### <a name="exp.add">/exp add { < exp > or < level >L } [player]...
+指定したプレイヤーに経験値を追加するコマンド  
+プレイヤーは複数選択可能です。  
+  
+【例】 /exp add 200 Nepian Notch　⇒　Nepian と Notch に経験値を 200 追加します  
+【例】 /exp add 10L Nepian　⇒　Nepian に 10 レベル分の経験値を追加します  
+  
+`Permission : nepian.exp.add.player`  
+`Default : op`  
+`Parent : nepian.exp.op`  
+
+***
+
 ### <a name="exp.reset">/exp reset
 経験値をリセットするコマンド  
   
 `Permission : nepian.exp.reset`  
 `Default : op`  
 `Parent : nepian.exp.op`  
-
 
 ***
 
