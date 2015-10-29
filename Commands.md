@@ -80,6 +80,16 @@ exp 以降のコマンドが間違っている場合もこのコマンドが実�
 
 ***
 
+### <a name="exp.info.player">/exp info [player]...
+指定したプレイヤーの現在の経験値、レベル、次のレベルまでに必要な経験値を表示するコマンド  
+プレイヤーは複数選択可能です。  
+  
+`Permission : nepian.exp.info.player`  
+`Default : op`  
+`Parent : nepian.exp.op`  
+
+***
+
 ### <a name="exp.add">/exp add { < exp > or < level >L }
 経験値またはレベル分の経験値を追加するコマンド  
 追加する経験値にマイナスの値を使って経験値を減らすことも可能です  
@@ -114,6 +124,16 @@ exp 以降のコマンドが間違っている場合もこのコマンドが実�
 経験値をリセットするコマンド  
   
 `Permission : nepian.exp.reset`  
+`Default : op`  
+`Parent : nepian.exp.op`  
+
+***
+
+### <a name="exp.reset.player">/exp reset [player]...
+指定したプレイヤーの経験値をリセットするコマンド  
+プレイヤーは複数選択可能です。  
+  
+`Permission : nepian.exp.reset.player`  
 `Default : op`  
 `Parent : nepian.exp.op`  
 
