@@ -6,6 +6,7 @@
 * [/exp buy { < exp > or < level >L }](#exp.buy)
 * [/exp sell { < exp > or < level >L }](#exp.sell)
 * [/exp info](#exp.info)
+* [/exp help](#exp.help)
 * [/exp](#exp)
 
 ■ 管理者がデフォルトで使用可能なゲーム内コマンド
@@ -54,6 +55,16 @@
 現在の経験値、レベル、次のレベルまでに必要な経験値を表示するコマンド  
   
 `Permission : nepian.exp.info`  
+`Default : true`  
+`Parent : nepian.exp.public`  
+
+***
+
+### <a name="exp.help">/exp help
+プレイヤーが使用可能なコマンドとその説明を一覧で表示しましす  
+プレイヤーが権限を持っていないコマンドは表示されません  
+  
+`Permission : nepian.exp.help`  
 `Default : true`  
 `Parent : nepian.exp.public`  
 
