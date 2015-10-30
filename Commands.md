@@ -5,7 +5,7 @@
 ■ プレイヤーがデフォルトで使用可能なコマンド  
 * [/exp buy { < exp > or < level >L }](#exp.buy)
 * [/exp sell { < exp > or < level >L }](#exp.sell)
-* [/exp send { < exp > or < level >L } <player>](#exp.send)
+* [/exp send { < exp > or < level >L } < player >](#exp.send)
 * [/exp info](#exp.info)
 * [/exp help](#exp.help)
 * [/exp](#exp)
