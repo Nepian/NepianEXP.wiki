@@ -5,16 +5,19 @@
 ■ プレイヤーがデフォルトで使用可能なコマンド  
 * [/exp buy { < exp > or < level >L }](#exp.buy)
 * [/exp sell { < exp > or < level >L }](#exp.sell)
+* [/exp send { < exp > or < level >L } <player>](#exp.send)
 * [/exp info](#exp.info)
 * [/exp help](#exp.help)
 * [/exp](#exp)
 
-■ 管理者がデフォルトで使用可能なゲーム内コマンド
-* [/exp info [player]...](#exp.info.player)
+■ 管理者がデフォルトで使用可能なゲーム内コマンド  
+* [/exp info < player > [player]...](#exp.info.player)
 * [/exp add { < exp > or < level >L }](#exp.add)
-* [/exp add { < exp > or < level >L }  [player]...](#exp.add.player)
+* [/exp add { < exp > or < level >L } < player > [player]...](#exp.add.player)
+* [/exp set { < exp > or < level >L }](#exp.set)
+* [/exp set { < exp > or < level >L } < player > [player]...](#exp.set.player)
 * [/exp reset](#exp.reset)
-* [/exp reset [player]...](#exp.reset.player)
+* [/exp reset < player > [player]...](#exp.reset.player)
 * [/exp reload](#exp.reload)
 * [/exp config](#exp.config)
 * [/exp config reload](#exp.config.reload)
@@ -24,8 +27,8 @@
 ### <a name="exp.buy">/exp buy { < exp > or < level >L }
 経験値またはレベル分の経験値を購入するコマンド  
   
-【例】 /exp buy 300　⇒　経験値を 300 購入します  
-【例】 /exp buy 10L　⇒　10 レベル分の経験値を購入します  
+【例】 /exp buy 300 ⇒ 経験値を 300 購入します  
+【例】 /exp buy 10L ⇒ 10 レベル分の経験値を購入します  
   
 プレイヤーの現在のレベルが **25** のとき、**10L** 分の経験値を購入する場合は  
 **25** レベルから **10** レベルを足した **35** レベルになるまでに必要な経験値を購入することになります。  
@@ -46,6 +49,21 @@
 **25** レベルから **10** レベルを引いた **15** レベルまでの経験値を売却することになります。  
   
 `Permission : nepian.exp.sell`  
+`Default : true`  
+`Parent : nepian.exp.public`  
+
+***
+
+### <a name="exp.send">/exp send { < exp > or < level >L } <player>]
+経験値またはレベル分の経験値を指定したプレイヤーに送るコマンド  
+  
+【例】 /exp send 200 Nepian　⇒　経験値を Nepian に 200 送ります  
+【例】 /exp send 10L Notch　⇒　経験値を Notch に 10 レベル分送ります  
+  
+プレイヤーの現在のレベルが **25** のとき、**10L** 分の経験値を送る場合は  
+**25** レベルから **10** レベルを引いた **15** レベルまでの経験値を送ることになります。  
+  
+`Permission : nepian.exp.send`  
 `Default : true`  
 `Parent : nepian.exp.public`  
 
@@ -120,6 +138,31 @@ exp 以降のコマンドが間違っている場合もこのコマンドが実�
 
 ***
 
+### <a name="exp.set">/exp set { < exp > or < level >L }
+経験値を設定するコマンド  
+コマンド使用前の経験値はリセットされ新しく経験値が設定されます  
+  
+【例】 /exp set 200　⇒　経験値を 200 に設定します  
+【例】 /exp set 10L　⇒　レベルを 10 に設定します  
+  
+`Permission : nepian.exp.set`  
+`Default : op`  
+`Parent : nepian.exp.op`  
+
+***
+
+### <a name="exp.set.player">/exp set { < exp > or < level >L } <player> [player]...
+指定したプレイヤーの経験値を設定するコマンド  
+  
+【例】 /exp set 200 Nepian ⇒ Nepian の経験値を 200 に設定する  
+【例】 /exp set 10L Nepian Notch ⇒ Nepian と Notch のレベルを 10 に設定する  
+
+`Permission : nepian.exp.set.player`  
+`Default : op`  
+`Parent : nepian.exp.op`  
+
+***
+
 ### <a name="exp.reset">/exp reset
 経験値をリセットするコマンド  
   
@@ -145,7 +188,7 @@ exp 以降のコマンドが間違っている場合もこのコマンドが実�
 `Permission : nepian.exp.reload`  
 `Default : op`  
 `Parent : nepian.exp.op`  
-
+  
 ***
 
 ### <a name="exp.config">/exp config
