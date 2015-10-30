@@ -1,22 +1,45 @@
-### nepian.exp.public (default)
-* nepian.exp
-* nepian.exp.help
-* nepian.exp.info
-* nepian.exp.buy
-* nepian.exp.sell
-* nepian.exp.send
+permissions:
+  nepian.exp.public:
+    default: true
+    children:
+      nepian.exp: true
+      nepian.exp.help: true
+      nepian.exp.info: true
+      nepian.exp.buy: true
+      nepian.exp.sell: true
+      nepian.exp.send: true
 
-### nepian.exp.op (ops default)
-* nepian.exp.public
-* nepian.exp.reload
-* nepian.exp.add
-* nepian.exp.add.player
-* nepian.exp.set
-* nepian.exp.set.player
-* nepian.exp.reset
-* nepian.exp.reset.player
-* nepian.exp.config.*
+  nepian.exp.op:
+    default: op
+    children:
+      nepian.exp.reload: true
+      nepian.exp.config.*: true
+      nepian.exp.info.*: true
+      nepian.exp.add.*: true
+      nepian.exp.set.*: true
+      nepian.exp.reset.*: true
 
-### nepian.exp.config.*
-* nepian.exp.config
-* nepian.exp.config.reload
+  nepian.exp.config.*:
+    children:
+      nepian.exp.config: true
+      nepian.exp.config.reload: true
+
+  nepian.exp.info.*:
+    children:
+      nepian.exp.info: true
+      nepian.exp.info.player: true
+
+  nepian.exp.add.*:
+    children:
+      nepian.exp.add: true
+      nepian.exp.add.player: true
+
+  nepian.exp.set.*:
+    children:
+      nepian.exp.set: true
+      nepian.exp.set.player: true
+
+  nepian.exp.reset.*:
+    children:
+      nepian.exp.reset: true
+      nepian.exp.reset.player: true
