@@ -22,6 +22,7 @@ nepian.exp.reset.*
 * children  
 nepian.exp.config  
 nepian.exp.config.reload  
+nepian.exp.config.set  
   
 ### nepian.exp.info.*
 * children  

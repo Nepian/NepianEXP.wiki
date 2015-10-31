@@ -24,6 +24,7 @@
 * [/exp reload](#exp.reload)
 * [/exp config](#exp.config)
 * [/exp config reload](#exp.config.reload)
+* [/exp config set < key > < value >](#exp.config.set)
 
 ***
 
@@ -202,7 +203,7 @@ exp 以降のコマンドが間違っている場合もこのコマンドが実�
 ***
 
 ### <a name="exp.reload">/exp reload
-プラグインをリロードするコマンドするコマンド  
+プラグインを再読み込みさせるコマンド  
   
 `Permission : nepian.exp.reload`  
 `Default : op`  
@@ -211,7 +212,7 @@ exp 以降のコマンドが間違っている場合もこのコマンドが実�
 ***
 
 ### <a name="exp.config">/exp config
-プラグインのコンフィグデータを一覧表示するコマンド  
+プラグインの config.yml のデータを一覧表示するコマンド  
   
 `Permission : nepian.exp.config`  
 `Default : op`  
@@ -220,8 +221,22 @@ exp 以降のコマンドが間違っている場合もこのコマンドが実�
 ***
 
 ### <a name="exp.config.reload">/exp config reload
-プラグインのコンフィグファイルをリロードするコマンド  
+プラグインの config.yml を再読み込みさせるコマンド  
   
 `Permission : nepian.exp.config.reload`  
+`Default : op`  
+`Parent : nepian.exp.config.*`  
+
+***
+
+### <a name="exp.config.set">/exp config set < key > < value >
+プラグインの config.yml のデータを書き換えるコマンド  
+  
+データの書き換え後はリロードコマンドで config.yml をリロードすることで反映されます。  
+  
+【例】 /exp config set exp-buy-rate 2.0 ⇒ 経験値 1 に対する購入額を 2 に設定する  
+【例】 /exp config set exp-sell-rate 0.5 ⇒ 経験値 1 に対する購入額を 0.5 に設定する  
+  
+`Permission : nepian.exp.config.set`  
 `Default : op`  
 `Parent : nepian.exp.config.*`  
